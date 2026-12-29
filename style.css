@@ -2599,3 +2599,168 @@ footer { background: var(--dark2) !important; }
 .brand-tagline { color: rgba(250,246,240,0.55); }
 .hero-eyebrow .eyebrow-label { color: rgba(250,246,240,0.5); }
 .eyebrow-line { background: rgba(184,136,74,0.5); }
+
+
+/* =====================================================
+   PRODUCTION UPGRADE OVERRIDES (UX · A11Y · MOBILE)
+   ===================================================== */
+
+/* 1. Prevent accidental horizontal scroll on mobile */
+html, body {
+  overflow-x: clip;
+}
+
+/* 2. Accessible Skip-to-Content Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  background: #141210;
+  color: #f8f5f0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid #c9a07a;
+  outline-offset: 2px;
+}
+
+/* 3. Safe-by-default reveal visibility (never leave sections blank at opacity: 0) */
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.h1-line,
+.hero-sub,
+.hero-ctas,
+.hero-trust,
+.hero-visual {
+  opacity: 1;
+  transform: none;
+}
+
+/* Only animate when JS explicitly opts in and user has not requested reduced motion */
+html.js-anim-ready .reveal-up:not(.is-visible),
+html.js-anim-ready .reveal-left:not(.is-visible),
+html.js-anim-ready .reveal-right:not(.is-visible) {
+  will-change: opacity, transform;
+}
+
+/* 4. Frosted opaque navbar so scrolled text never bleeds through */
+#navbar {
+  background: rgba(248, 245, 240, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+}
+
+/* 5. Fix hero top clearance, CTA button wrapping, and carousel/scroll-cue overlap */
+#hero {
+  padding-top: 84px;
+}
+
+.hero-slide.slide-1 {
+  padding-top: 32px;
+  padding-bottom: 112px;
+}
+
+.hero-logo-display {
+  margin-top: 8px;
+}
+
+.cta-primary,
+.cta-ghost,
+.slide-next-btn {
+  white-space: nowrap;
+  min-height: 48px;
+}
+
+.slider-controls,
+.hero-controls {
+  bottom: 56px;
+  z-index: 12;
+}
+
+.hero-scroll-cue {
+  bottom: 14px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* 6. Consolidate floating CTAs: keep single crisp WhatsApp float, hide duplicate dock */
+.sticky-side-cta {
+  display: none !important;
+}
+
+.wa-float {
+  z-index: 950;
+  min-width: 56px;
+  min-height: 56px;
+}
+
+/* 7. Form validation error & privacy note styling */
+.form-error-msg {
+  color: #b42318;
+  font-size: 0.875rem;
+  margin-top: 10px;
+  min-height: 1.25em;
+}
+
+.form-privacy-note {
+  font-size: 0.78rem;
+  opacity: 0.72;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+/* 8. Touch target minimums & keyboard focus outlines */
+.pfil,
+.faq-q,
+.est-opt,
+.lb-close,
+#burger,
+#sliderPrev,
+#sliderNext {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c9a07a;
+  outline-offset: 2px;
+}
+
+/* 9. Hide custom cursor on touch/coarse-pointer devices */
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+/* 10. Mobile hero spacing refinements (360px - 768px) */
+@media (max-width: 768px) {
+  #hero {
+    padding-top: 72px;
+  }
+  .slide1-ctas {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .slide1-ctas .cta-primary,
+  .slide1-ctas .cta-ghost {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+}
