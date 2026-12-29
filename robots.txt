@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shrikanthdevaru-lang.github.io/the-house-editor/sitemap.xml
+Sitemap: https://thehouseeditor.in/sitemap.xml
